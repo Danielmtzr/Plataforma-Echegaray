@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar actividad{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">{{ 'Editar actividad' if a else 'Registrar actividad' }}</h1>
+<form method="post" class="tarjeta formulario" style="max-width:620px">
+  <div class="dos">
+    <label>Fecha<input type="date" name="fecha" value="{{ a.fecha.isoformat() if a else hoy.isoformat() }}" required></label>
+    <label>Categoría
+      <select name="categoria">
+        {% for c in categorias %}<option {{ 'selected' if a and a.categoria==c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <label>¿Qué se realizó? *<textarea name="descripcion" rows="4" required placeholder="Ej. Llamada de seguimiento; oramos por su situación laboral y quedamos de vernos el jueves.">{{ a.descripcion if a }}</textarea></label>
+
+  <label style="margin-bottom:6px">Personas atendidas en esta actividad (opcional)</label>
+  {% set seleccionadas = a.personas|map(attribute='id')|list if a else [] %}
+  <details class="selector-personas" {{ 'open' if seleccionadas }}>
+    <summary>Seleccionar de la lista · <span id="sel-conteo">{{ seleccionadas|length }}</span> seleccionada(s)</summary>
+    <input type="text" class="selector-buscar" placeholder="Buscar nombre…" oninput="filtrarSel(this.value)">
+    <div class="selector-lista">
+      {% for per in todas_personas %}
+      <label class="fila-check" data-nombre="{{ per.nombre|lower }}">
+        <input type="checkbox" name="personas" value="{{ per.id }}" {{ 'checked' if per.id in seleccionadas }} onchange="contarSel()">
+        <span class="check-visual"></span>
+        <span>{{ per.nombre }} <small class="sub-inline">{{ per.estado }}</small></span>
+      </label>
+      {% else %}
+      <p class="sub" style="padding:8px">Aún no hay personas en la base. Pide al administrador que importe la lista.</p>
+      {% endfor %}
+    </div>
+  </details>
+  <p class="sub" style="margin:-4px 0 12px">Vincular personas alimenta la ficha individual de cada miembro (su historial de atención pastoral).</p>
+
+  <label>Personas no registradas en la base (opcional)
+    <input name="nombres_externos" value="{{ a.nombres_externos if a and a.nombres_externos }}" placeholder="Escribe los nombres separados por comas: Víctor Marroquín, Alberto D.">
+  </label>
+  <p class="sub" style="margin:-6px 0 12px">Para nuevos creyentes, contactos de evangelismo o personas que aún no están en el directorio. También cuentan en el total.</p>
+
+  <label>Total de personas alcanzadas<input type="number" name="personas_alcanzadas" min="0" value="{{ a.personas_alcanzadas if a else '' }}" placeholder="Se calcula solo si seleccionas de la lista"></label>
+  <div class="acciones-form">
+    <a class="btn" href="{{ url_for('actividades') }}">Cancelar</a>
+    <button class="btn btn-primario">Guardar</button>
+  </div>
+</form>
+<script>
+function contarSel(){
+  document.getElementById('sel-conteo').textContent =
+    document.querySelectorAll('.selector-lista input:checked').length;
+}
+function filtrarSel(q){
+  q = q.toLowerCase();
+  document.querySelectorAll('.selector-lista .fila-check').forEach(f => {
+    f.style.display = f.dataset.nombre.includes(q) ? '' : 'none';
+  });
+}
+</script>
+{% endblock %}

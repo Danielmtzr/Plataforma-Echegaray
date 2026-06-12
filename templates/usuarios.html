@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">Usuarios de la plataforma</h1>
+<div class="tarjeta">
+  <p class="eyebrow">Crear usuario</p>
+  <form method="post" class="formulario form-linea">
+    <label>Nombre<input name="nombre" required placeholder="Pr. Samuel Torres"></label>
+    <label>Usuario<input name="usuario" required placeholder="samuel"></label>
+    <label>Contraseña<input type="password" name="password" required minlength="8" placeholder="Mínimo 8 caracteres"></label>
+    <label>Rol
+      <select name="rol">
+        <option value="copastor">Copastor</option>
+        <option value="pastor">Pastor principal</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </label>
+    <button class="btn btn-primario">Crear</button>
+  </form>
+  <p class="sub"><strong>Copastor:</strong> registra sus actividades, ve solo sus estadísticas y pasa asistencia. <strong>Pastor principal:</strong> ve todo el panorama, personas, reportes y comparativos del equipo. <strong>Administrador:</strong> todo lo anterior + gestión de usuarios.</p>
+</div>
+<div class="tarjeta">
+  {% for u in usuarios %}
+  <div class="fila fila-borde">
+    <div><strong>{{ u.nombre }}</strong><span class="sub">@{{ u.usuario }} · {{ u.rol_nombre }}</span></div>
+    <div class="acciones">
+      <form method="post" action="{{ url_for('usuario_reset', uid=u.id) }}" class="form-inline">
+        <input type="password" name="password" placeholder="Nueva contraseña" minlength="8" required>
+        <button class="btn btn-mini">Cambiar</button>
+      </form>
+      {% if u.id != current_user.id %}
+      <form method="post" action="{{ url_for('usuario_eliminar', uid=u.id) }}" onsubmit="return confirm('¿Eliminar al usuario {{ u.usuario }}? Se borran también sus actividades.')">
+        <button class="btn btn-mini btn-peligro">Eliminar</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

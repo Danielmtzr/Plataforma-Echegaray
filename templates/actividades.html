@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Actividades{% endblock %}
+{% block cuerpo %}
+<div class="encabezado-pagina">
+  <h1 class="titulo-pagina">{{ 'Actividades del equipo' if current_user.supervisa else 'Mis actividades' }}</h1>
+  <a class="btn btn-primario" href="{{ url_for('actividad_form') }}">+ Registrar actividad</a>
+</div>
+<form class="filtros" method="get">
+  <input type="month" name="mes" value="{{ mes }}" onchange="this.form.submit()">
+  {% if current_user.supervisa %}
+  <select name="usuario_id" onchange="this.form.submit()">
+    <option value="">Todo el equipo</option>
+    {% for u in equipo %}<option value="{{ u.id }}" {{ 'selected' if objetivo and objetivo.id==u.id }}>{{ u.nombre }}</option>{% endfor %}
+  </select>
+  {% endif %}
+</form>
+<div class="tarjeta">
+  {% for a in actividades %}
+  <div class="fila fila-borde">
+    <div>
+      <strong>{{ a.fecha.strftime('%d/%m/%Y') }} · {{ a.categoria }}</strong>
+      {% if current_user.supervisa %}<span class="pildora" style="margin-left:6px">{{ a.autor.nombre.split(' ')[0] }}</span>{% endif %}
+      <span class="sub">{{ a.descripcion }}</span>
+      {% set todos = a.personas|map(attribute='nombre')|list + a.lista_externos %}
+      {% if todos %}<span class="sub">Personas: {{ todos[:5]|join(', ') }}{% if todos|length > 5 %} y {{ todos|length - 5 }} más{% endif %}</span>
+      {% elif a.personas_alcanzadas %}<span class="sub">{{ a.personas_alcanzadas }} personas alcanzadas</span>{% endif %}
+    </div>
+    {% if a.usuario_id == current_user.id or current_user.supervisa %}
+    <div class="acciones">
+      <a class="btn btn-mini" href="{{ url_for('actividad_form', aid=a.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('actividad_eliminar', aid=a.id) }}" onsubmit="return confirm('¿Eliminar esta actividad?')">
+        <button class="btn btn-mini btn-peligro">Eliminar</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="sub">Sin actividades registradas en este mes{{ ' para esta persona' if objetivo and current_user.supervisa }}.</p>
+  {% endfor %}
+</div>
+{% endblock %}

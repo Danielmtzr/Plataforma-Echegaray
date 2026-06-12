@@ -1,0 +1,350 @@
+/* ═══════════════════════════════════════════════════════════
+   Plataforma pastoral Bethel Echegaray — Identidad de marca v2
+   Marino #21386B · Azul #41699C · Cielo #7EAFE0
+   Firma visual: capas diagonales + esquinas asimétricas
+   ═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --marino: #21386B;
+  --marino-osc: #182A52;
+  --azul: #41699C;
+  --cielo: #7EAFE0;
+  --cielo-suave: #EAF2FB;
+  --cielo-borde: #C7DCF3;
+  --tinta: #1E2735;
+  --gris: #5C687A;
+  --borde: #DEE7F2;
+  --fondo: #F4F8FC;
+  --rojo: #A8323E;
+  --rojo-suave: #FBEFF0;
+  --verde: #2F6B43;
+  --verde-suave: #E6F1EA;
+  --sombra: 0 2px 10px rgba(33, 56, 107, .07);
+  --sombra-alta: 0 10px 30px rgba(33, 56, 107, .14);
+  /* La firma de la marca: una esquina mucho más redonda que las demás */
+  --radio-firma: 18px 18px 42px 18px;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: 'Figtree', system-ui, sans-serif;
+  background: var(--fondo); color: var(--tinta); min-height: 100vh;
+}
+
+/* ════════════ Estructura con barra lateral ════════════ */
+.layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+.lateral {
+  background: linear-gradient(170deg, var(--marino) 0%, var(--marino-osc) 100%);
+  padding: 22px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  position: sticky; top: 0; height: 100vh;
+}
+.lateral::after { /* capa cielo diagonal al pie, como la portada de la marca */
+  content: ""; margin-top: auto; height: 90px; border-radius: 42px 18px 0 0;
+  background: linear-gradient(135deg, var(--cielo) 0%, var(--azul) 100%);
+  opacity: .22;
+}
+.marca {
+  display: flex; align-items: center; gap: 11px; text-decoration: none;
+  padding: 6px 8px 18px; border-bottom: 1px solid rgba(255,255,255,.12);
+  margin-bottom: 14px;
+}
+.marca img {
+  height: 46px; background: #fff; border-radius: 12px 12px 22px 12px; padding: 4px;
+}
+.marca span { color: #fff; font-weight: 800; font-size: 15px; line-height: 1.15; display: flex; flex-direction: column; letter-spacing: .2px; }
+.marca small { font-weight: 500; font-size: 10.5px; color: var(--cielo); letter-spacing: .6px; text-transform: uppercase; margin-top: 2px; }
+
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.nav a {
+  display: flex; align-items: center; gap: 11px;
+  color: #C9DCF2; text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 11px 13px; border-radius: 12px;
+  transition: background .15s, color .15s;
+}
+.nav a svg { width: 19px; height: 19px; flex-shrink: 0; opacity: .85; }
+.nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav a.on {
+  background: var(--cielo); color: var(--marino);
+  border-radius: 12px 12px 26px 12px; /* esquina firma */
+  font-weight: 700;
+}
+.nav a.on svg { opacity: 1; }
+.nav .separador { height: 1px; background: rgba(255,255,255,.12); margin: 10px 8px; }
+.nav .salir { color: var(--cielo); font-size: 13px; }
+
+/* ════════════ Área principal ════════════ */
+.principal { display: flex; flex-direction: column; min-width: 0; }
+.contenido { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 26px 50px; }
+.pie { text-align: center; font-size: 11px; color: var(--gris); padding: 14px; }
+
+.encabezado-pagina { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.titulo-pagina {
+  font-size: 26px; font-weight: 800; color: var(--marino);
+  letter-spacing: -.3px; margin: 0 0 18px;
+  position: relative; padding-left: 16px;
+}
+.titulo-pagina::before { /* banda de pestaña de la marca */
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 6px;
+  background: linear-gradient(180deg, var(--azul), var(--cielo));
+  border-radius: 4px 4px 10px 4px;
+}
+.encabezado-pagina .titulo-pagina { margin-bottom: 0; }
+.conteo { font-size: 14px; color: var(--gris); font-weight: 600; }
+
+/* ════════════ Tarjetas ════════════ */
+.tarjeta {
+  background: #fff; border: 1px solid var(--borde);
+  border-radius: var(--radio-firma);
+  padding: 20px; margin-bottom: 16px;
+  box-shadow: var(--sombra);
+}
+.tarjeta-acento { border-top: 4px solid var(--cielo); }
+.rejilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.rejilla-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+.rejilla-3 .tarjeta, .rejilla-2 .tarjeta { margin-bottom: 0; }
+
+.eyebrow {
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 1.1px; color: var(--azul); margin-bottom: 10px;
+}
+.num-grande {
+  font-size: 46px; font-weight: 800; color: var(--marino);
+  line-height: 1; letter-spacing: -1px;
+}
+.sub { font-size: 12.5px; color: var(--gris); display: block; margin-top: 4px; }
+.sub-inline { font-size: 11px; color: var(--gris); font-weight: 500; }
+
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; }
+.fila-borde { border-bottom: 1px solid var(--borde); }
+.fila-borde:last-child { border-bottom: none; }
+.acciones { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pildora {
+  background: var(--cielo-suave); color: var(--marino); font-size: 12px;
+  font-weight: 700; padding: 5px 12px; border-radius: 99px; white-space: nowrap;
+  border: 1px solid var(--cielo-borde);
+}
+
+/* ════════════ Botones ════════════ */
+.btn {
+  display: inline-block; background: #fff; border: 1.5px solid var(--cielo-borde);
+  color: var(--azul); font-weight: 700; font-size: 13px; padding: 10px 17px;
+  border-radius: 11px 11px 18px 11px; cursor: pointer; text-decoration: none;
+  font-family: inherit; transition: all .15s;
+}
+.btn:hover { background: var(--cielo-suave); border-color: var(--cielo); transform: translateY(-1px); }
+.btn-primario {
+  background: linear-gradient(135deg, var(--marino) 0%, var(--azul) 130%);
+  border-color: var(--marino); color: #fff;
+  box-shadow: 0 4px 12px rgba(33,56,107,.25);
+}
+.btn-primario:hover { background: var(--azul); border-color: var(--azul); }
+.btn-mini { padding: 6px 12px; font-size: 12px; border-radius: 9px 9px 14px 9px; }
+.btn-peligro { border-color: #ECD3D6; color: var(--rojo); }
+.btn-peligro:hover { background: var(--rojo-suave); border-color: var(--rojo); }
+.btn-ancho { width: 100%; text-align: center; }
+
+/* ════════════ Formularios ════════════ */
+.formulario label { display: block; font-size: 12.5px; font-weight: 700; color: var(--azul); margin-bottom: 12px; }
+.formulario input, .formulario select, .formulario textarea,
+.filtros input, .filtros select, .form-inline input {
+  display: block; width: 100%; margin-top: 5px; padding: 10px 13px;
+  border: 1.5px solid var(--borde); border-radius: 11px; font-size: 14px;
+  font-family: inherit; background: #fff; color: var(--tinta); transition: border .15s;
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus,
+.filtros input:focus { outline: none; border-color: var(--cielo); box-shadow: 0 0 0 3px rgba(126,175,224,.25); }
+.formulario .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acciones-form { display: flex; gap: 8px; justify-content: flex-end; }
+.form-linea { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.form-linea label { flex: 1; min-width: 140px; margin-bottom: 0; }
+.form-inline { display: flex; gap: 6px; align-items: center; }
+.form-inline input { width: 150px; margin: 0; padding: 7px 10px; font-size: 12.5px; }
+
+.filtros { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.filtros input { flex: 1; min-width: 160px; margin: 0; }
+.filtros select { width: auto; margin: 0; }
+
+/* ════════════ Avisos ════════════ */
+.aviso {
+  padding: 12px 16px; border-radius: 12px 12px 20px 12px; font-size: 13.5px;
+  font-weight: 600; margin-bottom: 14px; box-shadow: var(--sombra);
+}
+.aviso.ok { background: var(--verde-suave); color: var(--verde); }
+.aviso.error { background: var(--rojo-suave); color: var(--rojo); }
+.aviso.message { background: var(--cielo-suave); color: var(--marino); }
+
+/* ════════════ Login con las capas de la marca ════════════ */
+body.pagina-login { background: #fff; overflow-x: hidden; }
+.escena-login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.lado-marca {
+  position: relative; overflow: hidden;
+  background: var(--marino);
+  display: flex; align-items: flex-end; padding: 48px;
+}
+/* Capas diagonales como la portada oficial */
+.lado-marca::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--cielo) 0%, var(--cielo) 38%, transparent 38.5%);
+}
+.lado-marca::after {
+  content: ""; position: absolute; left: -12%; top: 28%; width: 62%; height: 56%;
+  background: var(--azul);
+  border-radius: 0 36px 90px 0; opacity: .92;
+  box-shadow: 24px 24px 0 rgba(126,175,224,.45);
+}
+.frase-marca { position: relative; z-index: 2; color: #fff; max-width: 380px; }
+.frase-marca h2 { font-size: 27px; font-weight: 800; letter-spacing: -.4px; line-height: 1.25; }
+.frase-marca p { margin-top: 10px; font-size: 14px; color: var(--cielo); font-weight: 500; }
+
+.lado-form { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.login-caja { width: 100%; max-width: 370px; text-align: center; }
+.login-logo { height: 96px; margin-bottom: 10px; }
+.login-caja h1 { color: var(--marino); font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.login-caja .sub { margin-bottom: 24px; }
+.login-caja form { text-align: left; }
+.login-caja label { display: block; font-size: 12.5px; font-weight: 700; color: var(--azul); margin-bottom: 14px; }
+.login-caja input {
+  display: block; width: 100%; margin-top: 5px; padding: 12px 14px;
+  border: 1.5px solid var(--borde); border-radius: 12px; font-size: 14.5px; font-family: inherit;
+}
+.login-caja input:focus { outline: none; border-color: var(--cielo); box-shadow: 0 0 0 3px rgba(126,175,224,.25); }
+.login-caja .aviso { text-align: left; }
+
+/* ════════════ Gráfica de barras ════════════ */
+.barras { display: flex; align-items: flex-end; gap: 9px; height: 120px; padding-top: 8px; }
+.barra-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.barra {
+  width: 100%; max-width: 40px; min-height: 6px;
+  background: var(--cielo-suave); border: 1px solid var(--cielo-borde);
+  border-radius: 8px 8px 0 0; transition: transform .15s;
+}
+.barra-col:hover .barra { transform: scaleY(1.03); transform-origin: bottom; }
+.barra-actual {
+  background: linear-gradient(180deg, var(--cielo), var(--azul));
+  border-color: var(--azul);
+}
+.barra-col span { font-size: 9.5px; color: var(--gris); font-weight: 600; }
+
+/* ════════════ Pasar lista ════════════ */
+.barra-fija {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center;
+  background: var(--fondo); padding: 10px 0 12px; flex-wrap: wrap;
+}
+.barra-fija input {
+  flex: 1; min-width: 150px; padding: 10px 13px; font-family: inherit;
+  border: 1.5px solid var(--borde); border-radius: 11px; font-size: 14px;
+}
+.fila-check {
+  display: flex; align-items: center; gap: 12px; padding: 12px 10px;
+  border-bottom: 1px solid var(--borde); cursor: pointer; font-size: 14.5px;
+  border-radius: 10px; transition: background .12s;
+}
+.fila-check:last-child { border-bottom: none; }
+.fila-check:hover { background: var(--fondo); }
+.fila-check input { position: absolute; opacity: 0; }
+.check-visual {
+  width: 25px; height: 25px; border-radius: 9px 9px 14px 9px;
+  border: 2px solid var(--cielo-borde);
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.fila-check input:checked + .check-visual {
+  background: linear-gradient(135deg, var(--marino), var(--azul));
+  border-color: var(--marino);
+}
+.fila-check input:checked + .check-visual::after { content: "✓"; color: #fff; font-size: 13px; font-weight: 800; }
+.fila-check:has(input:checked) { background: var(--cielo-suave); }
+
+/* ════════════ Responsivo ════════════ */
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .lateral {
+    position: static; height: auto; flex-direction: row; align-items: center;
+    padding: 10px 12px; gap: 10px; overflow-x: auto;
+  }
+  .lateral::after { display: none; }
+  .marca { padding: 0 8px 0 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,.15); margin: 0; flex-shrink: 0; }
+  .marca span { display: none; }
+  .marca img { height: 38px; }
+  .nav { flex-direction: row; gap: 2px; }
+  .nav a { padding: 9px 11px; font-size: 12.5px; white-space: nowrap; }
+  .nav a svg { width: 17px; height: 17px; }
+  .nav .separador { display: none; }
+  .contenido { padding: 18px 14px 40px; }
+  .rejilla-3, .rejilla-2, .formulario .dos { grid-template-columns: 1fr; }
+  .escena-login { grid-template-columns: 1fr; }
+  .lado-marca { min-height: 170px; padding: 24px; order: 2; }
+  .frase-marca h2 { font-size: 19px; }
+  .num-grande { font-size: 38px; }
+}
+
+/* ════════════ Mejoras v3: logo, textos, barras horizontales ════════════ */
+body { font-size: 15px; }
+.sub { font-size: 13px; color: #4A5568; }
+.sub-inline { font-size: 12px; }
+.eyebrow { font-size: 11px; }
+.fila strong { font-size: 14.5px; }
+
+/* Logo más visible: tarjeta blanca ancha completa */
+.marca { justify-content: center; padding: 4px 4px 14px; }
+.marca img {
+  height: auto; width: 100%; max-width: 190px;
+  background: #fff; border-radius: 14px 14px 26px 14px; padding: 12px 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.marca-rol {
+  text-align: center; color: var(--cielo); font-size: 11px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 12px;
+}
+
+/* Barras horizontales para categorías */
+.barra-h { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.barra-h-etiqueta { width: 42%; font-size: 13px; font-weight: 600; color: var(--tinta); }
+.barra-h-pista { flex: 1; height: 14px; background: var(--cielo-suave); border-radius: 7px; overflow: hidden; }
+.barra-h-relleno {
+  height: 100%; min-width: 8px;
+  background: linear-gradient(90deg, var(--azul), var(--cielo));
+  border-radius: 7px;
+}
+.barra-h strong { width: 26px; text-align: right; font-size: 13px; color: var(--marino); }
+
+@media (max-width: 880px) {
+  .marca { padding: 0 10px 0 0; }
+  .marca img { max-width: 120px; padding: 6px 10px; }
+  .marca-rol { display: none; }
+  .barra-h-etiqueta { width: 38%; font-size: 12px; }
+}
+
+/* ════════════ v3.1: logo blanco sin caja ════════════ */
+.marca img {
+  background: none; box-shadow: none; padding: 6px 10px;
+  max-width: 175px; border-radius: 0;
+}
+.marca { border-bottom: 1px solid rgba(255,255,255,.14); }
+@media (max-width: 880px) {
+  .marca img { max-width: 110px; padding: 2px 6px; }
+  .marca { border-bottom: none; }
+}
+
+/* ════════════ v4: ficha de miembro y selector de personas ════════════ */
+.enlace-ficha { color: var(--marino); text-decoration: none; }
+.enlace-ficha:hover { color: var(--azul); text-decoration: underline; }
+.selector-personas {
+  border: 1.5px solid var(--borde); border-radius: 12px; margin-bottom: 12px;
+  background: #fff;
+}
+.selector-personas summary {
+  padding: 11px 14px; cursor: pointer; font-size: 13.5px; font-weight: 700;
+  color: var(--azul); list-style: none;
+}
+.selector-personas summary::before { content: "▸ "; }
+.selector-personas[open] summary::before { content: "▾ "; }
+.selector-buscar {
+  display: block; width: calc(100% - 24px); margin: 0 12px 8px;
+  padding: 9px 12px; border: 1.5px solid var(--borde); border-radius: 10px;
+  font-size: 14px; font-family: inherit;
+}
+.selector-lista { max-height: 260px; overflow-y: auto; padding: 0 8px 8px; }
+.selector-lista .fila-check { padding: 9px 8px; font-size: 14px; }

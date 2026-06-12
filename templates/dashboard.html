@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Resumen{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">La iglesia de un vistazo</h1>
+<div class="rejilla-3">
+  <div class="tarjeta tarjeta-acento">
+    <p class="eyebrow">Miembros y asistentes</p>
+    <span class="num-grande">{{ total_miembros }}</span>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Visitantes (últimos 30 días)</p>
+    <span class="num-grande">{{ visitantes|length }}</span>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Último servicio</p>
+    {% if servicios %}
+      <span class="num-grande">{{ servicios[-1].total }}</span>
+      <p class="sub">{{ servicios[-1].tipo }} · {{ servicios[-1].fecha.strftime('%d/%m/%Y') }}</p>
+    {% else %}<p class="sub">Aún sin servicios registrados</p>{% endif %}
+  </div>
+</div>
+
+<div class="rejilla-2">
+  <div class="tarjeta">
+    <p class="eyebrow">Asistencia reciente</p>
+    {% if servicios %}
+    <div class="barras">
+      {% for s in servicios %}
+      <div class="barra-col" title="{{ s.fecha.strftime('%d/%m') }} · {{ s.total }}">
+        <div class="barra {{ 'barra-actual' if loop.last }}" style="height: {{ (s.total / max_asistencia * 100) if max_asistencia else 4 }}%"></div>
+        <span>{{ s.fecha.strftime('%d/%m') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="sub">Registra tu primer servicio en la pestaña Asistencia.</p>{% endif %}
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Cumpleaños de {{ hoy.strftime('%B')|capitalize }}</p>
+    {% for p in cumple_mes %}
+      <div class="fila"><strong>Día {{ p.fecha_nacimiento.day }}</strong> — {{ p.nombre }}</div>
+    {% else %}<p class="sub">Sin cumpleaños registrados este mes.</p>{% endfor %}
+  </div>
+</div>
+
+<div class="tarjeta">
+  <p class="eyebrow">Visitantes recientes</p>
+  {% for v in visitantes %}
+    <div class="fila fila-borde">
+      <div><strong>{{ v.nombre }}</strong><span class="sub">Llegó el {{ v.fecha_registro.strftime('%d/%m/%Y') }}{% if v.telefono %} · {{ v.telefono }}{% endif %}</span></div>
+      <a class="btn btn-mini" href="{{ url_for('persona_form', pid=v.id) }}">Ver ficha</a>
+    </div>
+  {% else %}<p class="sub">Sin visitantes en los últimos 30 días. Regístralos desde Personas → Agregar.</p>{% endfor %}
+</div>
+{% endblock %}

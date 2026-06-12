@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar' if p else 'Nueva' }} persona{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">{{ 'Editar persona' if p else 'Nueva persona' }}</h1>
+<form method="post" class="tarjeta formulario">
+  <label>Nombre completo *<input name="nombre" value="{{ p.nombre if p }}" required></label>
+  <div class="dos">
+    <label>Teléfono / WhatsApp<input name="telefono" value="{{ p.telefono if p and p.telefono }}"></label>
+    <label>Email<input type="email" name="email" value="{{ p.email if p and p.email }}"></label>
+  </div>
+  <div class="dos">
+    <label>Estado
+      <select name="estado">
+        {% for e in estados %}<option {{ 'selected' if p and p.estado==e }}>{{ e }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Ministerio / grupo<input name="ministerio" value="{{ p.ministerio if p and p.ministerio }}" placeholder="Jóvenes, Matrimonios, Varones…"></label>
+  </div>
+  <label>Fecha de nacimiento<input type="date" name="fecha_nacimiento" value="{{ p.fecha_nacimiento.isoformat() if p and p.fecha_nacimiento }}"></label>
+  <label>Notas<textarea name="notas" rows="3" placeholder="Cómo llegó, peticiones, contexto pastoral…">{{ p.notas if p and p.notas }}</textarea></label>
+  <div class="acciones-form">
+    <a class="btn" href="{{ url_for('personas') }}">Cancelar</a>
+    <button class="btn btn-primario">Guardar</button>
+  </div>
+</form>
+{% endblock %}

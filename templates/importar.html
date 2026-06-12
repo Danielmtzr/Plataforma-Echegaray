@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Importar Excel{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">Importar personas desde Excel</h1>
+<div class="rejilla-2">
+  <div class="tarjeta">
+    <p class="eyebrow">Paso 1 · Descarga la plantilla</p>
+    <p>Usa este formato para que la información entre limpia. Columnas: Nombre, Teléfono, Email, Estado (Miembro / Asistente / Visitante), Ministerio, Fecha de nacimiento y Notas.</p>
+    <a class="btn" href="{{ url_for('plantilla') }}">Descargar plantilla .xlsx</a>
+    <p class="sub" style="margin-top:10px">Si ya tienes tu propia lista, solo asegúrate de que tenga una columna llamada <strong>Nombre</strong>; las demás son opcionales.</p>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Paso 2 · Sube tu archivo</p>
+    <form method="post" enctype="multipart/form-data" class="formulario">
+      <label>Archivo de Excel (.xlsx)<input type="file" name="archivo" accept=".xlsx,.xlsm" required></label>
+      <button class="btn btn-primario">Importar</button>
+    </form>
+    <p class="sub" style="margin-top:10px">Si una persona ya existe (mismo teléfono o mismo nombre), se <strong>actualiza</strong> en lugar de duplicarse. Puedes subir el mismo archivo cuantas veces necesites.</p>
+  </div>
+</div>
+{% if resultado %}
+<div class="tarjeta tarjeta-acento">
+  <p class="eyebrow">Resultado de la importación</p>
+  <p><strong>{{ resultado.creados }}</strong> personas nuevas · <strong>{{ resultado.actualizados }}</strong> actualizadas</p>
+  {% if resultado.errores %}
+    <p class="eyebrow" style="margin-top:10px">Avisos ({{ resultado.errores|length }})</p>
+    {% for e in resultado.errores %}<p class="sub">• {{ e }}</p>{% endfor %}
+  {% endif %}
+  <a class="btn btn-mini" href="{{ url_for('personas') }}" style="margin-top:8px">Ver personas</a>
+</div>
+{% endif %}
+{% endblock %}

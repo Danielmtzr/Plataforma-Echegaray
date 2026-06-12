@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Mi panel{% endblock %}
+{% block cuerpo %}
+<div class="encabezado-pagina">
+  <h1 class="titulo-pagina">Hola, {{ current_user.nombre.split(' ')[0] }}</h1>
+  <a class="btn btn-primario" href="{{ url_for('actividad_form') }}">+ Registrar actividad de hoy</a>
+</div>
+<div class="rejilla-3">
+  <div class="tarjeta tarjeta-acento">
+    <p class="eyebrow">Actividades esta semana</p>
+    <span class="num-grande">{{ n_semana }}</span>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Actividades este mes</p>
+    <span class="num-grande">{{ n_mes }}</span>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Personas alcanzadas (mes)</p>
+    <span class="num-grande">{{ alcanzadas_mes }}</span>
+  </div>
+</div>
+<div class="rejilla-2">
+  <div class="tarjeta">
+    <p class="eyebrow">Mi mes por categoría</p>
+    {% for cat, n in por_cat %}
+    <div class="barra-h">
+      <span class="barra-h-etiqueta">{{ cat }}</span>
+      <div class="barra-h-pista"><div class="barra-h-relleno" style="width: {{ (n / max_cat * 100) if max_cat else 0 }}%"></div></div>
+      <strong>{{ n }}</strong>
+    </div>
+    {% else %}<p class="sub">Aún no registras actividades este mes. ¡Empieza hoy!</p>{% endfor %}
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Mis últimas actividades</p>
+    {% for a in recientes %}
+    <div class="fila fila-borde">
+      <div><strong>{{ a.fecha.strftime('%d/%m') }}</strong> · {{ a.categoria }}<span class="sub">{{ a.descripcion[:70] }}{% if a.descripcion|length > 70 %}…{% endif %}</span></div>
+    </div>
+    {% else %}<p class="sub">Sin actividades registradas todavía.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block clase_body %}pagina-login{% endblock %}
+{% block cuerpo_publico %}
+<div class="escena-login">
+  <div class="lado-marca">
+    <div class="frase-marca">
+      <h2>«Apacentad la grey de Dios que está entre vosotros»</h2>
+      <p>1 Pedro 5:2 · Plataforma de cuidado pastoral</p>
+    </div>
+  </div>
+  <div class="lado-form">
+    <div class="login-caja">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Bethel Echegaray" class="login-logo">
+      <h1>Plataforma pastoral</h1>
+      <p class="sub">Acceso para pastores y líderes</p>
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for cat, m in mensajes %}<div class="aviso {{ cat }}">{{ m }}</div>{% endfor %}
+      {% endwith %}
+      <form method="post">
+        <label>Usuario<input name="usuario" required autofocus autocomplete="username"></label>
+        <label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn btn-primario btn-ancho">Entrar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block cuerpo %}{% endblock %}

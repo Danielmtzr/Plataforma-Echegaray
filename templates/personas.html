@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Personas{% endblock %}
+{% block cuerpo %}
+<div class="encabezado-pagina">
+  <h1 class="titulo-pagina">Personas <span class="conteo">{{ personas|length }}</span></h1>
+  <a class="btn btn-primario" href="{{ url_for('persona_form') }}">+ Agregar persona</a>
+</div>
+<form class="filtros" method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por nombre…">
+  <select name="estado" onchange="this.form.submit()">
+    <option value="">Todos</option>
+    {% for e in estados %}<option value="{{ e }}" {{ 'selected' if estado==e }}>{{ e }}s</option>{% endfor %}
+  </select>
+  <button class="btn">Buscar</button>
+</form>
+<div class="tarjeta tarjeta-tabla">
+  {% for p in personas %}
+  <div class="fila fila-borde">
+    <div>
+      <strong><a class="enlace-ficha" href="{{ url_for('persona_ficha', pid=p.id) }}">{{ p.nombre }}</a></strong>
+      <span class="sub">{{ p.estado }}{% if p.ministerio %} · {{ p.ministerio }}{% endif %}{% if p.telefono %} · {{ p.telefono }}{% endif %}</span>
+    </div>
+    <div class="acciones">
+      <a class="btn btn-mini" href="{{ url_for('persona_ficha', pid=p.id) }}">Ficha</a>
+      <a class="btn btn-mini" href="{{ url_for('persona_form', pid=p.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('persona_eliminar', pid=p.id) }}" onsubmit="return confirm('¿Eliminar a {{ p.nombre }}? Se borra también su historial de asistencia.')">
+        <button class="btn btn-mini btn-peligro">Eliminar</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <p class="sub">No hay personas todavía. Agrégalas una por una o <a href="{{ url_for('importar') }}">importa tu Excel</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

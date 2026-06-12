@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}{{ p.nombre }}{% endblock %}
+{% block cuerpo %}
+<div class="encabezado-pagina">
+  <h1 class="titulo-pagina">{{ p.nombre }}</h1>
+  <div class="acciones">
+    <a class="btn" href="{{ url_for('persona_form', pid=p.id) }}">Editar</a>
+    <a class="btn btn-primario" href="{{ url_for('reporte_miembro_pdf', pid=p.id) }}">Descargar reporte PDF</a>
+  </div>
+</div>
+<div class="rejilla-3">
+  <div class="tarjeta tarjeta-acento">
+    <p class="eyebrow">Asistencia (90 días)</p>
+    <span class="num-grande">{{ m.pct ~ '%' if m.pct is not none else '—' }}</span>
+    <p class="sub">{{ m.asistidas }} de {{ m.total }} servicios · <strong>{{ m.etiqueta }}</strong></p>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Racha actual</p>
+    <span class="num-grande">{{ m.racha }}</span>
+    <p class="sub">servicios seguidos asistiendo</p>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Atenciones pastorales</p>
+    <span class="num-grande">{{ m.atenciones|length }}</span>
+    <p class="sub">Última asistencia: {{ m.ultima.strftime('%d/%m/%Y') if m.ultima else 'sin registro' }}</p>
+  </div>
+</div>
+<div class="rejilla-2">
+  <div class="tarjeta">
+    <p class="eyebrow">Datos</p>
+    <div class="fila fila-borde"><span class="sub">Estado</span><strong>{{ p.estado }}</strong></div>
+    {% if p.ministerio %}<div class="fila fila-borde"><span class="sub">Ministerio</span><strong>{{ p.ministerio }}</strong></div>{% endif %}
+    {% if p.telefono %}<div class="fila fila-borde"><span class="sub">Teléfono</span><strong>{{ p.telefono }}</strong></div>{% endif %}
+    {% if p.email %}<div class="fila fila-borde"><span class="sub">Email</span><strong>{{ p.email }}</strong></div>{% endif %}
+    {% if p.fecha_nacimiento %}<div class="fila fila-borde"><span class="sub">Nacimiento</span><strong>{{ p.fecha_nacimiento.strftime('%d/%m/%Y') }}</strong></div>{% endif %}
+    {% if p.fecha_registro %}<div class="fila fila-borde"><span class="sub">En la iglesia desde</span><strong>{{ p.fecha_registro.strftime('%d/%m/%Y') }}</strong></div>{% endif %}
+    {% if p.notas %}<p class="sub" style="margin-top:8px"><strong>Notas:</strong> {{ p.notas }}</p>{% endif %}
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Asistencia reciente</p>
+    {% for s, vino in m.historial %}
+    <div class="fila fila-borde">
+      <div><strong>{{ s.fecha.strftime('%d/%m/%Y') }}</strong><span class="sub">{{ s.tipo }}</span></div>
+      <span class="pildora" style="{{ 'background:var(--verde-suave);color:var(--verde);border-color:var(--verde)' if vino else 'background:var(--rojo-suave);color:var(--rojo);border-color:#ECD3D6' }}">{{ 'Asistió' if vino else 'Faltó' }}</span>
+    </div>
+    {% else %}<p class="sub">Sin servicios registrados en los últimos 90 días.</p>{% endfor %}
+  </div>
+</div>
+<div class="tarjeta">
+  <p class="eyebrow">Atenciones pastorales recibidas</p>
+  {% for a in m.atenciones[:15] %}
+  <div class="fila fila-borde">
+    <div>
+      <strong>{{ a.fecha.strftime('%d/%m/%Y') }} · {{ a.categoria }}</strong>
+      <span class="pildora" style="margin-left:6px">{{ a.autor.nombre.split(' ')[0] }}</span>
+      <span class="sub">{{ a.descripcion }}</span>
+    </div>
+  </div>
+  {% else %}
+  <p class="sub">Aún sin atenciones vinculadas. Cuando el equipo registre actividades y seleccione a {{ p.nombre.split(' ')[0] }}, aparecerán aquí.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Error {{ codigo }}{% endblock %}
+{% block cuerpo %}
+<div class="tarjeta" style="max-width:520px; margin:40px auto; text-align:center">
+  <span class="num-grande" style="font-size:56px">{{ codigo }}</span>
+  <h1 class="titulo-pagina" style="padding-left:0; margin-top:10px">{{ mensaje }}</h1>
+  <p class="sub" style="margin-bottom:20px">{{ detalle }}</p>
+  <a class="btn btn-primario" href="{{ url_for('dashboard') }}">Volver al inicio</a>
+</div>
+{% endblock %}
+{% block cuerpo_publico %}
+<div class="tarjeta" style="max-width:520px; margin:80px auto; text-align:center">
+  <span class="num-grande" style="font-size:56px">{{ codigo }}</span>
+  <h1 style="color:var(--marino); margin:10px 0">{{ mensaje }}</h1>
+  <p class="sub" style="margin-bottom:20px">{{ detalle }}</p>
+  <a class="btn btn-primario" href="{{ url_for('login') }}">Ir al inicio de sesión</a>
+</div>
+{% endblock %}

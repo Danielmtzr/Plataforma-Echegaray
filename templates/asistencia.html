@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Asistencia{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">Asistencia</h1>
+<div class="tarjeta">
+  <p class="eyebrow">Registrar nuevo servicio</p>
+  <form method="post" class="formulario form-linea">
+    <label>Fecha<input type="date" name="fecha" value="{{ hoy.isoformat() }}" required></label>
+    <label>Tipo
+      <select name="tipo">{% for t in tipos %}<option>{{ t }}</option>{% endfor %}</select>
+    </label>
+    <label>Notas<input name="notas" placeholder="Opcional"></label>
+    <button class="btn btn-primario">Pasar lista →</button>
+  </form>
+</div>
+<div class="tarjeta tarjeta-tabla">
+  <p class="eyebrow">Servicios recientes</p>
+  {% for s in servicios %}
+  <div class="fila fila-borde">
+    <div><strong>{{ s.fecha.strftime('%d/%m/%Y') }}</strong><span class="sub">{{ s.tipo }}{% if s.notas %} · {{ s.notas }}{% endif %}</span></div>
+    <div class="acciones">
+      <span class="pildora">{{ s.total }} presentes</span>
+      <a class="btn btn-mini" href="{{ url_for('asistencia_tomar', sid=s.id) }}">Editar lista</a>
+      <form method="post" action="{{ url_for('asistencia_eliminar', sid=s.id) }}" onsubmit="return confirm('¿Eliminar este servicio y su asistencia?')">
+        <button class="btn btn-mini btn-peligro">Eliminar</button>
+      </form>
+    </div>
+  </div>
+  {% else %}<p class="sub">Aún no hay servicios. Registra el primero arriba.</p>{% endfor %}
+</div>
+{% endblock %}

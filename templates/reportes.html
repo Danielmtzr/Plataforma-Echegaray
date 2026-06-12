@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">Reportes</h1>
+<div class="rejilla-2">
+  <div class="tarjeta tarjeta-acento">
+    <p class="eyebrow">Mis actividades del mes</p>
+    <form method="get" action="{{ url_for('reporte_actividades_pdf') }}" class="formulario form-linea">
+      <label>Mes<input type="month" name="mes" value="{{ hoy.strftime('%Y-%m') }}"></label>
+      {% if current_user.supervisa %}
+      <label>Quién
+        <select name="usuario_id"><option value="">Todo el equipo</option>
+        {% for u in equipo %}<option value="{{ u.id }}">{{ u.nombre }}</option>{% endfor %}</select>
+      </label>
+      {% endif %}
+      <button class="btn btn-primario">PDF con gráficas</button>
+    </form>
+    <p class="sub">También disponible en Excel desde la sección de Estadísticas.</p>
+  </div>
+  {% if current_user.supervisa %}
+  <div class="tarjeta tarjeta-acento">
+    <p class="eyebrow">Resumen pastoral del mes (PDF)</p>
+    <form method="get" action="{{ url_for('reporte_resumen_pdf') }}" class="formulario form-linea">
+      <label>Mes<input type="month" name="mes" value="{{ hoy.strftime('%Y-%m') }}"></label>
+      <button class="btn btn-primario">Descargar PDF</button>
+    </form>
+    <p class="sub">Gráfica de asistencia, actividades del equipo, visitantes y cumpleaños — listo para la reunión pastoral.</p>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Directorio completo</p>
+    <p>Todas las personas con sus datos: estado, ministerio, contacto y fechas.</p>
+    <a class="btn" href="{{ url_for('reporte_personas') }}">Descargar Excel</a>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Visitantes</p>
+    <p>Lista de visitantes con fecha de llegada y contacto, para el equipo de seguimiento.</p>
+    <a class="btn" href="{{ url_for('reporte_visitantes') }}">Descargar Excel</a>
+  </div>
+  <div class="tarjeta">
+    <p class="eyebrow">Asistencia por rango de fechas</p>
+    <form method="get" action="{{ url_for('reporte_asistencia') }}" class="formulario form-linea">
+      <label>Desde<input type="date" name="desde" value="{{ (hoy.replace(day=1)).isoformat() }}"></label>
+      <label>Hasta<input type="date" name="hasta" value="{{ hoy.isoformat() }}"></label>
+      <button class="btn">Descargar Excel</button>
+    </form>
+    <p class="sub">Incluye gráfica de barras, promedio y detalle de quién asistió.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

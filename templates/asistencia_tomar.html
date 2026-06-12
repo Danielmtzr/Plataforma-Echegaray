@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Pasar lista{% endblock %}
+{% block cuerpo %}
+<h1 class="titulo-pagina">{{ s.tipo }} · {{ s.fecha.strftime('%d/%m/%Y') }}</h1>
+<form method="post">
+  <div class="barra-fija">
+    <input id="buscador" placeholder="Buscar nombre…" oninput="filtrar(this.value)">
+    <span class="pildora" id="contador">0 presentes</span>
+    <button class="btn btn-primario">Guardar asistencia</button>
+  </div>
+  <div class="tarjeta tarjeta-tabla" id="lista">
+    {% for p in personas %}
+    <label class="fila-check" data-nombre="{{ p.nombre|lower }}">
+      <input type="checkbox" name="presente" value="{{ p.id }}" {{ 'checked' if p.id in presentes }} onchange="contar()">
+      <span class="check-visual"></span>
+      <span>{{ p.nombre }} <small class="sub-inline">{{ p.estado }}</small></span>
+    </label>
+    {% else %}<p class="sub">No hay personas registradas todavía. <a href="{{ url_for('importar') }}">Importa tu lista</a> primero.</p>{% endfor %}
+  </div>
+</form>
+<script>
+function contar(){
+  const n = document.querySelectorAll('input[name=presente]:checked').length;
+  document.getElementById('contador').textContent = n + ' presentes';
+}
+function filtrar(q){
+  q = q.toLowerCase();
+  document.querySelectorAll('.fila-check').forEach(f => {
+    f.style.display = f.dataset.nombre.includes(q) ? '' : 'none';
+  });
+}
+contar();
+</script>
+{% endblock %}

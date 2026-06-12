@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Bethel Echegaray{% endblock %} · Plataforma pastoral</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+</head>
+<body class="{% block clase_body %}{% endblock %}">
+{% if current_user.is_authenticated %}
+<div class="layout">
+  <aside class="lateral">
+    <a class="marca" href="{{ url_for('dashboard') }}">
+      <img src="{{ url_for('static', filename='logo_blanco.png') }}" alt="Bethel Echegaray">
+    </a>
+    <p class="marca-rol">{{ current_user.rol_nombre }}</p>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1Z"/></svg>
+        {{ 'Resumen' if current_user.supervisa else 'Mi panel' }}</a>
+      <a href="{{ url_for('actividades') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('actividad') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        {{ 'Actividades' if current_user.supervisa else 'Mis actividades' }}</a>
+      <a href="{{ url_for('estadisticas') }}" class="{{ 'on' if request.endpoint=='estadisticas' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+        {{ 'Estadísticas' if current_user.supervisa else 'Mis estadísticas' }}</a>
+      <a href="{{ url_for('asistencia') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('asistencia') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11 13.5 15 9.5"/><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Asistencia</a>
+      {% if current_user.supervisa %}
+      <a href="{{ url_for('personas') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('persona') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Personas</a>
+      <a href="{{ url_for('importar') }}" class="{{ 'on' if request.endpoint in ('importar','plantilla') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+        Importar</a>
+      {% endif %}
+      <a href="{{ url_for('reportes') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('reporte') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        Reportes</a>
+      {% if current_user.es_admin %}
+      <a href="{{ url_for('usuarios') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('usuario') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg>
+        Usuarios</a>
+      {% endif %}
+      <div class="separador"></div>
+      <a href="{{ url_for('cambiar_password') }}" class="{{ 'on' if request.endpoint=='cambiar_password' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+        {{ current_user.nombre.split(' ')[0] }}</a>
+      <a href="{{ url_for('logout') }}" class="salir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Salir</a>
+    </nav>
+  </aside>
+  <div class="principal">
+    <main class="contenido">
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for cat, m in mensajes %}<div class="aviso {{ cat }}">{{ m }}</div>{% endfor %}
+      {% endwith %}
+      {% block cuerpo %}{% endblock %}
+    </main>
+    <footer class="pie">Iglesia Bautista Bethel Echegaray · Plataforma pastoral</footer>
+  </div>
+</div>
+{% else %}
+<main>
+  {% block cuerpo_publico %}{{ self.cuerpo() }}{% endblock %}
+</main>
+{% endif %}
+</body>
+</html>
